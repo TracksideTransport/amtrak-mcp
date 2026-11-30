@@ -13,8 +13,8 @@
 | Fleet, positions, stop times | `https://maps.amtrak.com/services/MapDataService/trains/getTrainsData` | Plain HTTPS. Body is the map ciphertext. |
 | Station directory | `https://maps.amtrak.com/services/MapDataService/stations/trainStations` | Same ciphertext envelope. |
 | Route list | `https://maps.amtrak.com/rttl/js/RoutesList.json` | Plain JSON. |
-| Train status, tracks | `https://www.amtrak.com/dotcom/travel-service/statuses/{train}?service-date=YYYY-MM-DD` | Plain HTTPS from this environment returns 403. A local Chrome, when present, loads a public Amtrak page and fetches the URL from the page. |
-| Notices | `https://www.amtrak.com/alert` | Same 403 split as the status document. |
+| Train status, tracks | `https://www.amtrak.com/dotcom/travel-service/statuses/{train}?service-date=YYYY-MM-DD` | Plain HTTPS returns 403. A local Chrome reads it by default. `AMTRAK_BROWSER=0` or `false` turns that off. |
+| Notices | `https://www.amtrak.com/alert` | Same 403 split. Same Chrome switch as the status document. |
 
 `AllTTMTrains` is not used. Checks recorded in Amtrak-GTFS-RT found it hours behind the fleet feed.
 
