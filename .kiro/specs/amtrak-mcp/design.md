@@ -35,7 +35,7 @@ Directory is decrypted `trainStations`: `Code`, `Name`, `City`, `State`, `Statio
 
 Fetched only for `get_train_status` (one train) and for up to 8 trains on a board. Merge track, gate, actual-versus-estimate, ISO delay (`PT8M`, `PT-37M`), and cancellation onto the fleet stops. Fleet comments still show when the document is missing.
 
-`www.amtrak.com` is fetched with the descriptive User-Agent first. On 403, if `AMTRAK_BROWSER` is not `0` and a local Chrome or Chromium binary exists (`AMTRAK_CHROME` or a usual path), headless Chrome opens a public Amtrak page and runs `fetch` from that page. No extra browser is downloaded. If that also fails, the tool still returns fleet data and `tracksUnavailable: true`.
+`www.amtrak.com` is fetched with the descriptive User-Agent first. On 403, a local Chrome or Chromium (`AMTRAK_CHROME` or a usual path) opens a public Amtrak page and runs `fetch` from that page. That path is on unless `AMTRAK_BROWSER` is `0` or `false`. No extra browser is downloaded. If it is off, missing, or fails, the tool still returns fleet data and `tracksUnavailable: true`.
 
 ## Alerts
 
@@ -45,7 +45,7 @@ Fleet `StatusMsg`, `schcmnt`, and estimate or posted comments that are not on-ti
 
 - Package name `@trackside/amtrak-mcp`. The `@tracksidetransport` scope question on issue #1 is closed by the owner's `trackside` org.
 - No `AllTTMTrains`, no GTFS zip, no dependency on gtfs-mcp.
-- No browser UA spoofing. Local Chrome is the fallback for tracks and notices.
+- No browser UA spoofing. Local Chrome is on by default for tracks, status-document actuals, and notices. `AMTRAK_BROWSER=0` or `false` turns it off.
 - Board track cap is 8. Fleet cache is 45 s.
 
 ## Tests

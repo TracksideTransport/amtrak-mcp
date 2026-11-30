@@ -45,4 +45,5 @@ As a caller I look up a station or a route by code or name.
 
 - No network in `npm test`. Live checks are opt-in.
 - Descriptive User-Agent, serial requests, short TTLs. No browser user-agent spoofing.
+- Chrome for `www.amtrak.com` is on unless `AMTRAK_BROWSER` is `0` or `false`. Without it, map-feed times, positions, stations, and routes still return, and tracks come back unavailable.
 - README credits piemadd and Amtrak-GTFS-RT and states there is no Amtrak affiliation. Release steps are only in `RELEASING.md`.
