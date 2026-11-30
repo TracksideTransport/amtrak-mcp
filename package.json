@@ -1,0 +1,62 @@
+{
+  "name": "@trackside/amtrak-mcp",
+  "version": "0.1.0",
+  "description": "Read-only MCP server for live Amtrak train status, positions, station boards, and alerts",
+  "type": "module",
+  "license": "MIT",
+  "author": "Trackside Transport",
+  "homepage": "https://github.com/TracksideTransport/amtrak-mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TracksideTransport/amtrak-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TracksideTransport/amtrak-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "modelcontextprotocol",
+    "amtrak",
+    "trains",
+    "amtrak-mcp"
+  ],
+  "bin": {
+    "amtrak-mcp": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:live": "vitest run test/live.live.test.ts",
+    "lint": "eslint --max-warnings 0 src test vitest.config.ts",
+    "start": "node dist/cli.js",
+    "prepublishOnly": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.3",
+    "eslint": "^9.39.1",
+    "eslint-plugin-tsdoc": "^0.5.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vitest": "^3.2.4"
+  }
+}
